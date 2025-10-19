@@ -1,0 +1,41 @@
+﻿@{
+    Layout = null; // Или укажи Layout, если используешь _Layout.cshtml
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>Настройки</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Настройки пользователя</h1>
+        </header>
+
+        <div class="row">
+            <div class="col-3">
+                <partial name="/A3Views/Shared/_Sidebar.cshtml" />
+            </div>
+
+            <div class="col-9">
+                <p>Добро пожаловать в раздел настроек. Здесь вы можете изменить параметры профиля, безопасности и уведомлений.</p>
+
+                <ul>
+                    <li><a href="/Profile/EditProfile">Редактировать профиль</a></li>
+                    <li><a href="/Account/ChangePassword">Сменить пароль</a></li>
+                    <li><a href="/Crypto/GenerateKeys">Генерация ключей</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 — Iryna501</p>
+        </footer>
+    </div>
+</body>
+</html>
+

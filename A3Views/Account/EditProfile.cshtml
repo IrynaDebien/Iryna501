@@ -1,0 +1,61 @@
+﻿@model Iryna501.A2Models.M3Account.EditProfileModel
+
+@{
+    ViewData["Title"] = "Редактировать профиль";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/edit-profile.css" />
+}
+
+<h4 class="formTitle">@ViewData["Title"]</h4>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="formSuccessBox">@message</div>
+}
+
+@if (TempData["Error"] is string error)
+{
+    <div class="formErrorBox">@error</div>
+}
+
+<form asp-controller="EditProfile" asp-action="Index" method="post" class="formGrid">
+    @Html.AntiForgeryToken()
+
+    <div class="formGroup">
+        <label asp-for="Name" class="formLabel">Имя</label>
+        <input asp-for="Name" class="formInput" placeholder="Введите имя" />
+        <span asp-validation-for="Name" class="error"></span>
+    </div>
+
+    <div class="formGroup">
+        <label asp-for="Email" class="formLabel">Электронная почта</label>
+        <input asp-for="Email" class="formInput" placeholder="Введите email" />
+        <span asp-validation-for="Email" class="error"></span>
+    </div>
+
+    <div class="formGroup">
+        <label asp-for="CurrentPassword" class="formLabel">Текущий пароль</label>
+        <input asp-for="CurrentPassword" type="password" class="formInput" autocomplete="off" placeholder="Введите текущий пароль" />
+        <span asp-validation-for="CurrentPassword" class="error"></span>
+    </div>
+
+    <div class="formGroup">
+        <label asp-for="NewPassword" class="formLabel">Новый пароль</label>
+        <input asp-for="NewPassword" type="password" class="formInput" autocomplete="off" placeholder="Введите новый пароль" />
+        <span asp-validation-for="NewPassword" class="error"></span>
+    </div>
+
+    <div class="formGroup">
+        <label asp-for="ConfirmPassword" class="formLabel">Подтвердите новый пароль</label>
+        <input asp-for="ConfirmPassword" type="password" class="formInput" autocomplete="off" placeholder="Повторите новый пароль" />
+        <span asp-validation-for="ConfirmPassword" class="error"></span>
+    </div>
+
+    <button type="submit" class="Button">Сохранить</button>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("/A3Views/Shared/_ValidationScriptsPartial.cshtml")
+}

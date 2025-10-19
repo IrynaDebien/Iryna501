@@ -1,0 +1,17 @@
+﻿@model Iryna501.A1Data.B2Entities.E1User
+
+@{
+    ViewData["Title"] = "Профиль пользователя (только просмотр)";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <p><strong>Имя:</strong> @Model.Name</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Дата рождения:</strong> @Model.Birthdate?.ToString("dd.MM.yyyy")</p>
+        <p><strong>Статус:</strong> @(Model.DeletedAt == null ? "Активен" : "Удалён")</p>
+    </div>
+</div>
+

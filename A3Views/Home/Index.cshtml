@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<h2 class="homeTitle">Добро пожаловать</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="gridItem">
+        <div class="alertBox alert-success">
+            <p>@TempData["Message"]</p>
+        </div>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="gridItem">
+        <div class="alertBox alert-danger">
+            <p>@TempData["Error"]</p>
+        </div>
+    </div>
+}
+
+<div class="gridItem">
+    <p>Это главная страница вашего приложения. Здесь можно разместить приветствие, инструкции или ссылки.</p>
+</div>
+

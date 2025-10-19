@@ -1,0 +1,41 @@
+﻿body {
+}
+.grid2 {
+    display: grid;
+    grid-template-rows: repeat(9, 30px);
+    grid-template-areas:
+        "grid21"
+        "grid22"
+        "grid23"
+        "grid24"
+        "grid25"
+        "grid26"
+        "grid27"
+        "grid28"
+        "grid29";
+    grid-area: grid2;
+    height: 610px;
+    overflow-y: auto;
+}
+
+.grid21 {
+    grid-area: grid21;
+    text-align: center;
+    text-shadow: 2px 2px 5px rgb(134, 133, 133);
+    margin: 10px;
+    height: 30px;
+}
+
+.grid22, .grid23, .grid24, .grid25, .grid26, .grid27, .grid28, .grid29 {
+    text-align: left;
+    margin: 10px;
+    display: block;
+    height: 30px;
+    box-shadow: 0 16px 38px -12px rgba(233, 231, 231, 0.56), 0 4px 25px 0px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(224, 220, 220, 0.2);
+    border-radius: 10px;
+}
+
+    .grid22:hover, .grid23:hover, .grid24:hover, .grid25:hover,
+    .grid26:hover, .grid27:hover, .grid28:hover, .grid29:hover {
+        background-color: rgb(243, 233, 243);
+    }

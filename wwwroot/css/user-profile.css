@@ -1,0 +1,89 @@
+﻿
+
+.profile-title {
+    font-size: 2rem;
+    color: #7c2c74;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+
+.profile-card {
+    background-color: #f8f4fc;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(111, 66, 193, 0.2);
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.profile-subtitle {
+    color: #888;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.profile-field {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.label {
+    color: #6f42c1;
+    font-weight: 600;
+}
+
+.value {
+    color: #333;
+}
+
+.profile-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    background: linear-gradient(90deg, #7b677c, #4b0145, #494849, #ebc6ea);
+    color: #fefcfd;
+    padding: 12px 16px;
+    margin-top: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 260px;
+    text-align: center;  
+    border: none;    
+    cursor: pointer;
+    transition: background-color 0.3s ease;    
+}
+
+    .btn.edit {
+        background: linear-gradient(90deg, #7b677c, #4b0145, #494849, #ebc6ea);
+        color: #fefcfd;
+    }
+
+        .btn.edit:hover {
+            background-color: #5a36a3;
+        }
+
+    .btn.delete {
+        background: linear-gradient(90deg, #7b677c, #4b0145, #494849, #ebc6ea);
+        color: #fefcfd;
+    }
+
+        .btn.delete:hover {
+            background-color: #c12f42;
+            color: white;
+        }
+.custom-alert {
+    background: linear-gradient(90deg, #7b677c, #4b0145, #494849, #ebc6ea);
+    color: #fefcfd;
+    padding: 12px 16px;
+    margin-top: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 260px;
+    text-align: center;
+}

@@ -1,0 +1,104 @@
+﻿.formTitle {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4b0145;
+    margin: 10px 0 20px 40px;
+}
+
+.formGrid {
+    display: grid;
+    row-gap: 10px;
+    max-width: 500px;
+    margin-left: 40px;
+}
+
+.formGroup {
+    display: grid;
+    grid-template-rows: auto auto;
+    row-gap: 2px;
+
+}
+
+.formLabel {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #6c3483;
+}
+
+.formInput {
+    width: 500px;
+    padding: 5px 5px;
+    font-size: 1rem;
+    border: 2px solid #7c2c74;
+    border-radius: 6px;
+    background-color: #fefcfd;
+    color: #4b0145;
+    box-shadow: 0 0 3px rgba(123, 103, 124, 0.3);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .formInput::placeholder {
+        color: #fefcfd;
+        font-weight: bold;
+        font-size: 14px;
+        opacity: 1;
+    }
+
+    .formInput:focus {
+        outline: none;
+        border-color: #4b0145;
+        box-shadow: 0 0 6px rgba(75, 1, 69, 0.4);
+    }
+
+.error {
+    color: #c0392b;
+    font-size: 0.9rem;
+    font-style: italic;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 2px;
+}
+
+.Button {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #7b677c, #4b0145, #494849, #ebc6ea);
+    color: #fefcfd;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+    .Button:hover {
+        background-color: #7c2c74;
+    }
+
+.formSuccessBox {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    padding: 16px;
+    margin-left: 40px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.formErrorBox {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 16px;
+    margin-left: 40px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+

@@ -1,0 +1,36 @@
+﻿/* Основной контейнер сетки */
+.timestamp-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 12px 20px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #fdfdfd;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Segoe UI', sans-serif;
+    margin-left: 40px;
+}
+
+/* Метки слева */
+.timestamp-label {
+    font-weight: 600;
+    color: #333;
+    text-align: right;
+    padding-right: 10px;
+}
+
+/* Значения справа */
+.timestamp-value {
+    color: #555;
+    word-break: break-word;
+}
+
+/* Область кнопки */
+.timestamp-actions {
+    text-align: left;
+    margin-bottom: 20px;
+    margin-left: 40px;
+    margin-top:60px;
+}

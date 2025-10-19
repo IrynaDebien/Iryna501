@@ -1,0 +1,50 @@
+﻿body {
+}
+.grid4 {
+    grid-area: grid4;
+    display: grid;
+    grid-template-columns: 250px 850px 400px;
+    grid-template-areas: 'grid41 grid42 grid43';
+}
+
+.grid41 {
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 1;
+    grid-row-end: 2;
+    text-align: left;
+    padding-left: 10px;
+}
+
+.grid42 {
+    grid-column-start: 2;
+    grid-column-end: 3;
+    grid-row-start: 1;
+    grid-row-end: 2;
+    text-align: center;
+}
+
+.grid43 {
+    grid-column-start: 3;
+    grid-column-end: 4;
+    grid-row-start: 1;
+    grid-row-end: 2;
+    text-align: right;
+    padding-right: 10px;
+}
+
+footer a {
+    text-decoration: none;
+    color: black;
+}
+
+    footer a:hover {
+        text-decoration: underline;
+        color: #4b0145;
+    }
+
+.birthdayNotice {
+    font-style: italic;
+    color: #888;
+    font-size: 14px;
+}

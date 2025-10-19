@@ -1,0 +1,35 @@
+﻿@{
+    var birthdateClaim = User.FindFirst(System.Security.Claims.ClaimTypes.DateOfBirth)?.Value;
+    int? daysLeft = null;
+
+    if (!string.IsNullOrEmpty(birthdateClaim) && DateTime.TryParse(birthdateClaim, out var birth))
+    {
+        var today = DateTime.Today;
+        var nextBirthday = new DateTime(today.Year, birth.Month, birth.Day);
+        if (nextBirthday < today) nextBirthday = nextBirthday.AddYears(1);
+        daysLeft = (nextBirthday - today).Days;
+    }
+}
+
+<div class="grid4">
+    <div class="grid41">
+        &copy; 2025 — Iryna501
+    </div>
+
+    <div class="grid42">
+        Все права защищены.
+    </div>
+
+    <div class="grid43">
+        @if (daysLeft == 0)
+        {
+            <span class="birthdayNotice">🎉 Сегодня ваш день рождения! Поздравляем!</span>
+        }
+        else if (daysLeft.HasValue)
+        {
+            <span class="birthdayNotice">🎂 До вашего дня рождения @daysLeft дн@((daysLeft == 1) ? "ь" : "ей")</span>
+        }
+    </div>
+</div>
+
+

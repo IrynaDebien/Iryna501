@@ -1,0 +1,12 @@
+[
+  {
+    "ContainingType": "Iryna501.A4Controllers.User.LoginModalController",
+    "Method": "Login",
+    "RelativePath": "api/LoginModal/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

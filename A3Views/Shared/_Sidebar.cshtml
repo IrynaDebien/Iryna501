@@ -1,0 +1,38 @@
+﻿<div class="grid2">
+    <div class="grid21">
+        Меню
+    </div>
+    <div class="grid22">
+        <a asp-controller="Product" asp-action="Index" class="navLink">📦 Все товары</a>
+    </div>
+    <div class="grid23">
+        <a asp-controller="Cart" asp-action="Index" class="navLink">🛒 Моя корзина</a>
+    </div>
+    <div class="grid24">
+        <a asp-controller="Feedback" asp-action="Index" class="navLink">💬 Отзывы</a>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="grid25">
+            <a asp-controller="UsersList" asp-action="Index" class="navLink">👤👤 Профили</a>
+        </div>
+    }
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="grid26">
+            <a asp-controller="Profile" asp-action="Profile" asp-route-login="@User.Identity.Name" class="navLink">👁️ Мой профиль</a>
+        </div>
+    }
+    <div class="grid27">
+        <a asp-controller="Timestamp" asp-action="Index" class="navLink">⏱️ Метка времени</a>
+    </div>
+    <div class="grid28">
+        <a asp-controller="Crypto" asp-action="GenerateKeys" class="navLink">🔐 Генерация ключей</a>
+    </div>
+    <div class="grid29">
+        <a asp-controller="Log" asp-action="Logs" class="navLink">🧾 Логирование</a>
+    </div>
+</div>
+
+

@@ -1,0 +1,72 @@
+﻿* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body.grid {
+    display: grid;
+    grid-template-columns: 200px auto;
+    grid-template-rows: 60px auto 30px;
+    grid-template-areas:
+        'grid1 grid1'
+        'grid2 grid3'
+        'grid4 grid4';
+    height: 100vh;
+    overflow: hidden;
+    background-image: url('/images/Fon2.jpg');
+    background-size: cover;
+    background-position: center;
+    max-width: 1550px;
+    min-width: 320px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+a:link {
+    text-decoration: none;
+    color: black;
+}
+
+.navLink {
+    display: block;
+    height: 30px;
+    width: 100%;
+    border-radius: 10px;
+    padding-left: 10px;
+    padding-top: 5px;
+}
+
+.Button {
+    width: 500px;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #7b677c, #4b0145, #494849, #ebc6ea);
+    color: #fefcfd;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.Button:hover {
+    background-color: #7c2c74;
+}
+
+.Button i {
+    margin-right: 8px;
+}
+
+
+
+
+
+

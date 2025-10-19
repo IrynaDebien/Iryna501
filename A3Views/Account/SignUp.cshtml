@@ -1,0 +1,50 @@
+﻿@model Iryna501.A2Models.M3Account.SignUpFormModel
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/signUp.css" />
+}
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<h2>Регистрация</h2>
+
+<form asp-action="Register" method="post" class="authForm">
+    <div class="authRow">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" class="error"></span>
+    </div>
+
+    <div class="authRow">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" class="error"></span>
+    </div>
+
+    <div class="authRow">
+        <label asp-for="Birthdate"></label>
+        <input asp-for="Birthdate" type="date" placeholder="ДД.ММ.ГГГГ" />
+        <span asp-validation-for="Birthdate" class="error"></span>
+    </div>
+
+    <div class="authRow">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password" class="error"></span>
+    </div>
+
+    <div class="authRow">
+        <label asp-for="ConfirmPassword"></label>
+        <input asp-for="ConfirmPassword" type="password" />
+        <span asp-validation-for="ConfirmPassword" class="error"></span>
+    </div>
+
+    <button type="submit" class="Button">Зарегистрироваться</button>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("/A3Views/Shared/_ValidationScriptsPartial.cshtml")
+}
+

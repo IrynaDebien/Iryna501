@@ -1,0 +1,46 @@
+﻿@using System.Security.Claims
+
+@{
+    var email = User.FindFirst(ClaimTypes.Email)?.Value;
+    var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<div class="grid1">
+    <div class="grid11">店</div>
+
+    <div class="grid12">
+        <h2>Добро пожаловать в наш магазин!</h2>
+    </div>
+
+    <div class="grid13">
+        <div class="grid131">
+            <h4>@(isAuthenticated? email : "ГОСТЬ")</h4>
+        </div>
+
+        <div class="grid132">
+            @if (isAuthenticated)
+            {
+                <div class="gridUserRow">
+                    @if (isAdmin)
+                    {
+                        <span class="roleBadge">[А]</span>
+                    }
+
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="miniButton1">Выйти</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <div class="gridUserRow">
+                    <!--<a asp-controller="Account" asp-action="Login" class="miniButton2">Войти / Зарегистрироваться</a>-->
+                    <a href="#" class="miniButton2" onclick="showLoginModal(); return false;">Войти / Зарегистрироваться</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,31 @@
+﻿@model List<Iryna501.A1Data.B2Entities.E4Timestamp>
+
+<h2>История входов</h2>
+
+<form method="get" asp-action="LoginHistory" class="mb-3">
+    <input type="text" name="ip" placeholder="IP-адрес" class="form-control mb-2" />
+    <input type="text" name="agent" placeholder="Устройство" class="form-control mb-2" />
+    <input type="date" name="date" class="form-control mb-2" />
+    <button type="submit" class="btn btn-secondary">Фильтровать</button>
+</form>
+
+
+<table class="loginTable">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>IP-адрес</th>
+            <th>Устройство</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.EpochTime.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@t.IpAddress</td>
+                <td>@t.UserAgent</td>
+            </tr>
+        }
+    </tbody>
+</table>

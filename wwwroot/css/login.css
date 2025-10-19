@@ -1,0 +1,40 @@
+﻿body {
+}
+
+
+.loginGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 520px;
+    margin-left: 40px; /* вместо центрирования */
+    padding-top: 60px;
+}
+
+.gridItem {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* выравнивание по левому краю */
+}
+
+.inputBox {
+    width: 500px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+
+.alertBox {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-weight: bold;
+    font-style: italic;
+    text-align: left;
+    max-width: 500px;
+    margin-left: 40px;
+}

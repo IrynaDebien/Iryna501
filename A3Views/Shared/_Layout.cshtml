@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Iryna501</title>
+    <script type="importmap"></script>
+    <!-- Базовые стили -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Iryna501.styles.css" asp-append-version="true" />
+    <!-- Страницы -->
+    <link rel="stylesheet" href="~/css/layout-base.css" />
+    <link rel="stylesheet" href="~/css/login.css" />
+    <link rel="stylesheet" href="~/css/generateKeys.css" />
+    <link rel="stylesheet" href="~/css/timestamp.css" />
+    <link rel="stylesheet" href="~/css/login-modal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/user-profile.css" />
+    <link rel="stylesheet" href="~/css/usersList.css" />
+
+    <!-- Сетка -->
+    <link rel="stylesheet" href="~/css/layout-header.css" />
+    <link rel="stylesheet" href="~/css/layout-sidebar.css" />
+    <link rel="stylesheet" href="~/css/layout-main.css" />
+    <link rel="stylesheet" href="~/css/layout-footer.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="grid">
+    <div id="modalUserBlock" class="d-none"></div>  <!-- Используется только при входе через модальное окно -->
+    <div class="grid1">
+        <header>
+            @await Html.PartialAsync("/A3Views/Shared/_Header.cshtml")
+        </header>
+    </div>
+    <div class="grid2">
+        <aside>
+            @await Html.PartialAsync("/A3Views/Shared/_Sidebar.cshtml")
+        </aside>
+    </div>
+    <div class="grid3">
+        <main>
+            @RenderBody()
+        </main>
+    </div>
+    <div class="grid4">
+        <footer>
+            @await Html.PartialAsync("/A3Views/Shared/_Footer.cshtml")
+        </footer>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await Html.PartialAsync("/A3Views/Shared/_LoginModal.cshtml")
+    <script src="~/js/login-modal.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

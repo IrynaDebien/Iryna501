@@ -1,0 +1,54 @@
+﻿@model Iryna501.A2Models.M3Account.LoginFormModel
+
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<h2 class="loginTitle">Вход</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="gridItem">
+        <div class="alertBox alert-danger">
+            <p>@TempData["Error"]</p>
+        </div>
+    </div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="gridItem">
+        <div class="alertBox alert-warning">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    </div>
+}
+
+<form asp-action="Login" method="post" class="loginGrid">
+    <div class="gridItem">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="inputBox" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="gridItem">
+        <label asp-for="Password"></label>
+        <input asp-for="Password" type="password" class="inputBox" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class="gridItem">
+        <button type="submit" class="Button">Войти</button>
+    </div>
+
+    <div class="gridItem">
+        <a asp-action="SignUp" class="Button">Зарегистрироваться</a>
+    </div>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("/A3Views/Shared/_ValidationScriptsPartial.cshtml")
+}

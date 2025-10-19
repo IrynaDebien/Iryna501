@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Метка времени";
+}
+<h2 class="Timestamp">Timestamp</h2>
+
+<!-- Подключение Font Awesome и кастомного CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="~/css/timestamp.css" />
+
+<div class="timestamp-actions">
+    <form method="get" asp-action="Index">
+        <button type="submit" class="Button">
+            <i class="fas fa-sync-alt"></i> Обновить метку
+        </button>
+    </form>
+</div>
+
+<div class="timestamp-grid">
+    <div class="timestamp-label">Unix Seconds:</div>
+    <div class="timestamp-value">@ViewBag.Seconds</div>
+
+    <div class="timestamp-label">Milliseconds:</div>
+    <div class="timestamp-value">@ViewBag.Milliseconds</div>
+
+    <div class="timestamp-label">Epoch Time:</div>
+    <div class="timestamp-value">@ViewBag.EpochTime</div>
+</div>
+

@@ -1,0 +1,61 @@
+﻿@using System.Security.Claims
+@{
+    ViewData["Title"] = "Профиль пользователя";
+
+    string name = User.FindFirst(ClaimTypes.Name)?.Value ?? "—";
+    string email = User.FindFirst(ClaimTypes.Email)?.Value ?? "—";
+    string role = User.FindFirst(ClaimTypes.Role)?.Value ?? "—";
+    string birth = User.FindFirst(ClaimTypes.DateOfBirth)?.Value ?? "—";
+
+    bool isAdmin = User.IsInRole("Admin") || User.HasClaim("RoleDescription", "Admin");
+}
+
+<link rel="stylesheet" href="~/css/user-profile.css" />
+
+<h2 class="profile-title">@ViewData["Title"]</h2>
+
+<div class="profile-card">
+    <div class="profile-section">
+        <p class="profile-subtitle">Ваш профиль</p>
+
+        <div class="profile-field">
+            <span class="label">Имя:</span>
+            <span class="value">@name</span>
+        </div>
+
+        <div class="profile-field">
+            <span class="label">Email:</span>
+            <span class="value">@email</span>
+        </div>
+
+        <div class="profile-field">
+            <span class="label">Роль:</span>
+            <span class="value">@role</span>
+        </div>
+
+        <div class="profile-field">
+            <span class="label">Дата рождения:</span>
+            <span class="value">@birth</span>
+        </div>
+
+        <div class="profile-buttons">
+            @if (!isAdmin)
+            {
+                <form asp-controller="Profile" asp-action="DeleteProfile" method="post">
+                    <button type="submit" class="btn delete" onclick="return confirm('Вы уверены, что хотите удалить профиль?')">
+                        🗑️ Удалить профиль
+                    </button>
+                </form>
+            }
+            else
+            {
+                <div class="custom-alert">
+                    <p>Удаление невозможно.</p>
+                </div>
+            }
+            <a asp-controller="EditProfile" asp-action="Index" class="btn edit">
+                ✏️ Редактировать профиль
+            </a>
+        </div>
+    </div>
+</div>

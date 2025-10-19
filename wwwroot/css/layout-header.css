@@ -1,0 +1,97 @@
+﻿body {
+}
+.grid1 {
+    grid-area: grid1;
+    display: grid;
+    grid-template-columns: 135px 800px 600px;
+    grid-template-areas: 'grid11 grid12 grid13';
+}
+
+.grid11 {
+    grid-area: grid11;
+    text-align: center;
+    font-size: 30px;
+}
+
+.grid12 {
+    grid-area: grid12;
+    text-align: center;
+    text-shadow: 4px 2px 5px rgb(134, 133, 133);
+    padding-top: 10px;
+}
+
+.grid13 {
+    grid-area: grid13;
+    display: grid;
+    grid-template-columns: 300px 300px;
+    grid-template-areas: 'grid131 grid132';
+}
+
+.grid131 {
+    grid-area: grid131;
+    padding-right: 15px;
+    text-align: center;
+    font-style: italic; /* курсив */
+    font-weight: bold; /* жирный */
+    text-transform: lowercase;
+    color: #7c2c74; /* фиолетовый */
+    font-family: 'Georgia', 'Times New Roman', serif; /* элегантный шрифт */
+    text-shadow: 2px 2px 6px rgba(124, 44, 116, 0.5);
+    padding-top: 20px;
+    /*border: 1px solid gray;*/
+}
+
+
+.grid132 {
+    grid-area: grid132;
+    /*border: 1px solid gray;*/
+}
+
+.gridUserRow {
+    display: grid;
+    grid-template-columns: 20px 280px;
+    align-items: center;
+
+}
+
+.roleBadge {
+    color: #7c2c74;
+    font-size: 0.8rem;
+    padding-top:20px;
+}
+
+.miniButton1 {
+    width: 250px;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #7b677c, #4b0145, #494849, #ebc6ea);
+    color: #fefcfd;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+.miniButton2 {
+    width: 270px;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #7b677c, #4b0145, #494849, #ebc6ea);
+    color: #fefcfd;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.miniButton:hover {
+    background-color: #7c2c74;
+}
+    

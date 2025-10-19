@@ -1,0 +1,77 @@
+﻿@model List<Iryna501.A1Data.B2Entities.E1User>
+
+@{
+    Layout = "/A3Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="user-title">Все зарегистрированные пользователи</h2>
+
+<form method="get" asp-controller="UsersList" asp-action="Index" class="user-search-form">
+    <input type="text" name="search" placeholder="🔍 Поиск по имени или email" value="@Context.Request.Query["search"]" />
+    <select name="sort">
+        <option value="">Без сортировки</option>
+        <option value="asc" selected="@("asc" == Context.Request.Query["sort"])">📊 По возрастанию даты</option>
+        <option value="desc" selected="@("desc" == Context.Request.Query["sort"])">📊 По убыванию даты</option>
+    </select>
+    <button type="submit">🔎 Найти</button>
+</form>
+
+@if (TempData["Error"] != null)
+{
+    <div class="errorMessage">@TempData["Error"]</div>
+}
+
+<table class="user-table">
+    <thead>
+        <tr>
+            <th>👤 Имя</th>
+            <th>📧 Email</th>
+            <th>📌 Статус</th>
+            <th>📅 Время регистрации</th>
+            <th>🗑️ Время удаления</th>
+            <th>👁️ Просмотр данных</th>
+            <th>🛠️ Удалить пользователя</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            var isDeleted = user.DeletedAt != null;
+            var deletedAt = isDeleted ? user.DeletedAt?.ToString("dd.MM.yyyy") : "—";
+            var status = isDeleted ? "Удалён" : "Активен";
+            var statusClass = isDeleted ? "status-deleted" : "status-active";
+
+            <tr>
+                <td>@user.Name</td>
+                <td>@user.Email</td>
+                <td><span class="@statusClass">@status</span></td>
+                <td>@user.RegisteredAt.ToString("dd.MM.yyyy")</td>
+                <td>@deletedAt</td>
+
+                <!-- 👁️ Просмотр -->
+                <td>
+                    <a asp-controller="ProfileUsers" asp-action="ViewProfile" asp-route-login="@user.Email" title="Просмотр">👁️</a>
+
+                </td>
+
+                <!-- 🛠️ Управление -->
+                <td>
+                    @if (!isDeleted)
+                    {
+                        <form asp-controller="UsersActions" asp-action="Delete" asp-route-id="@user.Id" method="post" style="display:inline;">
+                            <button type="submit" title="Удалить" onclick="return confirm('Удалить пользователя?')">🗑️</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-controller="UsersActions" asp-action="Restore" asp-route-id="@user.Id" method="post" style="display:inline;">
+                            <button type="submit" title="Восстановить">♻️</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<link rel="stylesheet" href="~/css/usersList.css" />

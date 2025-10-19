@@ -1,0 +1,63 @@
+﻿@using Iryna501.A1Data.B6DTOs
+@model List<T5LogDto>
+@{
+    var today = DateTime.Today;
+    var weekAgo = DateTime.Today.AddDays(-7);
+    var selectedRange = Context.Request.Query["range"];
+
+    var filteredLogs = Model;
+
+    if (selectedRange == "today")
+    {
+        filteredLogs = Model.Where(log => log.Timestamp.Date == today).ToList();
+    }
+    else if (selectedRange == "week")
+    {
+        filteredLogs = Model.Where(log => log.Timestamp.Date >= weekAgo).ToList();
+    }
+
+    filteredLogs = filteredLogs.OrderByDescending(log => log.Timestamp).ToList();
+}
+
+<link rel="stylesheet" href="~/css/logs.css" />
+
+@{
+    ViewData["Title"] = "Логи запросов";
+}
+
+
+<div class="mb-3">
+    <a href="?range=all" class="btn btn-purple">Все</a>
+    <a href="?range=today" class="btn btn-purple">Сегодня</a>
+    <a href="?range=week" class="btn btn-purple">Последние 7 дней</a>
+</div>
+
+<table class="table table-bordered table-striped table-purple">
+    <thead>
+        <tr>
+            <th>Время</th>
+            <th>URL</th>
+            <th>Метод</th>
+            <th>Пользователь</th>
+            <th>IP</th>
+            <th>Статус</th>
+            <th>Длительность</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var log in filteredLogs)
+        {
+            <tr>
+                <td>@log.TimestampFormatted</td>
+                <td>@log.Url</td>
+                <td>@log.Method</td>
+                <td>@log.Username</td>
+                <td>@log.IpAddress</td>
+                <td class="@(log.StatusCode >= 500 ? "text-danger" : log.StatusCode >= 400 ? "text-warning" : "text-success")">
+                    @log.StatusCode (@log.StatusLabel)
+                </td>
+                <td>@log.DurationMs мс (@log.DurationCategory)</td>
+            </tr>
+        }
+    </tbody>
+</table>

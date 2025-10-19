@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Генерация ключей";
+}
+
+<h2>🔐 Генерация ключей</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="errorRow">
+        <span class="errorMessage">@ViewBag.Error</span>
+    </div>
+}
+
+<form method="post" class="gridForm">
+    <div class="gridRow">
+        <label for="password">Пароль:</label>
+        <input type="text" name="password" class="form-control" value="@ViewBag.Password" />
+    </div>
+
+    <div class="gridRow">
+        <button type="submit" class="btn btn-primary">Генерировать</button>
+    </div>
+</form>
+
+
+@if (ViewBag.Salt != null)
+{
+    <div class="gridResult">
+        <div><strong>UserId:</strong> @ViewBag.UserId</div>
+        <div><strong>AccessId:</strong> @ViewBag.AccessId</div>
+        <div><strong>Salt:</strong> @ViewBag.Salt</div>
+        <div><strong>DK:</strong> @ViewBag.Dk</div>
+        <div><strong>Timestamp:</strong> @ViewBag.Timestamp</div>
+    </div>
+}
+
